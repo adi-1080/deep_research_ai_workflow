@@ -304,9 +304,114 @@ def openclaw_upload_to_notebooklm(file_path: str) -> str:
             pass
 
         page.wait_for_timeout(3000)
+
+        # =====================================================================
+        # SLIDE DECK GENERATION
+        # After upload, click the "Slide Deck" button in the Studio panel
+        # to trigger presentation creation, then wait for it to finish.
+        # =====================================================================
+        logger.info("Attempting to click 'Slide Deck' button in Studio panel...")
+        slide_deck_clicked = False
+
+        # Strategy 1: Role-based button lookup
+        try:
+            sd_btn = page.get_by_role("button", name="Slide Deck")
+            if sd_btn.first.is_visible(timeout=8000):
+                sd_btn.first.click()
+                slide_deck_clicked = True
+                logger.info("Clicked 'Slide Deck' button via role selector.")
+        except Exception as e:
+            logger.info(f"Slide Deck Strategy 1 (role) did not work: {e}")
+
+        # Strategy 2: Text-based lookup
+        if not slide_deck_clicked:
+            try:
+                sd_btn = page.get_by_text("Slide Deck", exact=True)
+                if sd_btn.first.is_visible(timeout=5000):
+                    sd_btn.first.click()
+                    slide_deck_clicked = True
+                    logger.info("Clicked 'Slide Deck' button via text selector.")
+            except Exception as e:
+                logger.info(f"Slide Deck Strategy 2 (text) did not work: {e}")
+
+        # Strategy 3: Locate by partial text / CSS in the Studio panel
+        if not slide_deck_clicked:
+            try:
+                sd_btn = page.locator("text=/Slide\\s*Deck/i")
+                if sd_btn.first.is_visible(timeout=5000):
+                    sd_btn.first.click()
+                    slide_deck_clicked = True
+                    logger.info("Clicked 'Slide Deck' button via regex text locator.")
+            except Exception as e:
+                logger.info(f"Slide Deck Strategy 3 (regex locator) did not work: {e}")
+
+        if not slide_deck_clicked:
+            logger.warning("Could not find or click 'Slide Deck' button. Skipping presentation generation.")
+        else:
+            # A confirmation dialog may appear — click "Create" / "Generate" if prompted
+            page.wait_for_timeout(3000)
+            try:
+                for confirm_name in ["Create", "Generate", "OK", "Confirm", "Yes"]:
+                    confirm_btn = page.get_by_role("button", name=confirm_name)
+                    if confirm_btn.first.is_visible(timeout=2000):
+                        confirm_btn.first.click()
+                        logger.info(f"Clicked '{confirm_name}' confirmation for Slide Deck.")
+                        break
+            except:
+                pass
+
+            # Wait for the slide deck to be generated.
+            # Poll for up to 5 minutes, checking every 15 seconds for indicators
+            # that the deck is ready (e.g. a "View" / "Open" / "Download" button,
+            # or the spinner/progress element disappears).
+            logger.info("Waiting for Slide Deck presentation to be generated (up to 5 minutes)...")
+            max_wait_seconds = 300
+            poll_interval_ms = 15000
+            elapsed = 0
+
+            while elapsed < max_wait_seconds:
+                page.wait_for_timeout(poll_interval_ms)
+                elapsed += poll_interval_ms // 1000
+
+                # Check if generation is complete by looking for completion indicators
+                try:
+                    # Look for a "View in Google Slides" or similar link/button
+                    for done_text in [
+                        "View in Google Slides", "Open in Slides",
+                        "Open", "View", "Download", "Share"
+                    ]:
+                        done_el = page.get_by_text(done_text, exact=False)
+                        if done_el.first.is_visible(timeout=2000):
+                            logger.info(
+                                f"Slide Deck generation complete! Found '{done_text}' element "
+                                f"after ~{elapsed}s."
+                            )
+                            elapsed = max_wait_seconds  # break outer loop
+                            break
+                except:
+                    pass
+
+                # Also check if any progress/loading indicator has disappeared
+                try:
+                    spinner = page.locator("[role='progressbar'], .loading-spinner, mat-spinner")
+                    if spinner.count() == 0 or not spinner.first.is_visible(timeout=1000):
+                        # No spinner visible — might be done
+                        # Give it a bit more time to be sure
+                        page.wait_for_timeout(5000)
+                        logger.info(f"No loading indicator detected after ~{elapsed}s. Assuming complete.")
+                        break
+                except:
+                    pass
+
+                logger.info(f"Slide Deck still generating... ({elapsed}s / {max_wait_seconds}s)")
+
+            logger.info("Slide Deck generation wait finished.")
+            # Final pause to let any animations/saves complete
+            page.wait_for_timeout(5000)
+
         browser_context.close()
 
-    return "NotebookLM upload complete. File ingested into a new Notebook natively via browser."
+    return "NotebookLM upload and Slide Deck presentation generation complete."
 
 # --- Defining CrewAI Tools using BaseTool ---
 

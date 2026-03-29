@@ -2360,3 +2360,116 @@ LiteLLM completion() model= qwen3:14b; provider = ollama
 LiteLLM completion() model= qwen3:14b; provider = ollama
 2026-03-29 02:05:22 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
 2026-03-29 02:05:22 [INFO] [Research_Workflow]: Workflow completed successfully. All outputs in outputs/hydrogen_fuel_cells_vs_hydrogen_combustion_engine_in_aviation_20260329_014720
+2026-03-30 02:58:09 [INFO] [Research_Workflow]: Initialized research run for 'Research hydrogen applications in refining and fertilizers'. Directory: outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809
+2026-03-30 02:58:09 [INFO] [Research_Workflow]: Initializing Research Crew execution.
+2026-03-30 02:58:12 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 02:59:05 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 02:59:08 [INFO] [Research_Workflow]: [OpenRouter] Querying ChatGPT (GPT-4o via OpenRouter)...
+2026-03-30 02:59:14 [INFO] [Research_Workflow]: [OpenRouter] Received 3819 chars from ChatGPT (GPT-4o via OpenRouter)
+2026-03-30 02:59:14 [INFO] [Research_Workflow]: OpenInterpreter delegating file write for chat. File: outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809/chat_raw.md
+2026-03-30 02:59:19 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:00:07 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:00:07 [INFO] [Research_Workflow]: [OpenRouter] Querying Gemini 2.5 Flash via OpenRouter...
+2026-03-30 03:00:18 [INFO] [Research_Workflow]: [OpenRouter] Received 6825 chars from Gemini 2.5 Flash via OpenRouter
+2026-03-30 03:00:18 [INFO] [Research_Workflow]: OpenInterpreter delegating file write for gemini. File: outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809/gemini_raw.md
+2026-03-30 03:00:21 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:01:34 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:01:34 [INFO] [Research_Workflow]: [OpenRouter] Querying Grok 4.1 Fast via OpenRouter...
+2026-03-30 03:01:53 [INFO] [Research_Workflow]: [OpenRouter] Received 5561 chars from Grok 4.1 Fast via OpenRouter
+2026-03-30 03:01:53 [INFO] [Research_Workflow]: OpenInterpreter delegating file write for x. File: outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809/x_raw.md
+2026-03-30 03:01:56 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:03:41 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:03:41 [INFO] [Research_Workflow]: [OpenRouter] Querying DeepSeek R1 via OpenRouter...
+2026-03-30 03:04:16 [INFO] [Research_Workflow]: [OpenRouter] Received 3885 chars from DeepSeek R1 via OpenRouter
+2026-03-30 03:04:16 [INFO] [Research_Workflow]: OpenInterpreter delegating file write for deepseek. File: outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809/deepseek_raw.md
+2026-03-30 03:04:19 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:05:42 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:05:45 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:06:42 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:06:42 [INFO] [Research_Workflow]: Data Synthesizer reading raw files from outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809. Reason: Collecting source data for synthesis
+2026-03-30 03:06:45 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:12:31 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:12:33 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:14:06 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:14:06 [WARNING] [Research_Workflow]: Synthesizer agent did not save final_summary.md. Writing fallback from task output.
+2026-03-30 03:14:06 [INFO] [Research_Workflow]: Fallback summary written to outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809\final_summary.md
+2026-03-30 03:14:06 [WARNING] [opentelemetry.trace]: Overriding of current TracerProvider is not allowed
+2026-03-30 03:14:09 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:14:40 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:14:40 [INFO] [Research_Workflow]: UI Action 'openclaw_upload_to_notebooklm' - Attempt 1/3
+2026-03-30 03:14:40 [INFO] [Research_Workflow]: Converted 'outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809/final_summary.md' to text file 'C:\Users\Aditya\Downloads\gigacore\outputs\research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809\final_summary.txt' for NotebookLM upload.
+2026-03-30 03:14:44 [INFO] [Research_Workflow]: Waiting up to 60s for User to login or for Google Dashboard to open...
+2026-03-30 03:14:44 [INFO] [Research_Workflow]: Logged in! Found 'Create new' area.
+2026-03-30 03:14:44 [INFO] [Research_Workflow]: Notebook created. Handling source addition UI...
+2026-03-30 03:14:47 [INFO] [Research_Workflow]: Found 'Upload files' button in modal. Clicking to open file chooser...
+2026-03-30 03:14:47 [INFO] [Research_Workflow]: Uploaded file via file chooser: C:\Users\Aditya\Downloads\gigacore\outputs\research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809\final_summary.txt
+2026-03-30 03:14:47 [INFO] [Research_Workflow]: Waiting for NotebookLM to process uploaded file...
+2026-03-30 03:14:57 [INFO] [Research_Workflow]: Clicked 'Add' confirmation button.
+2026-03-30 03:15:03 [INFO] [Research_Workflow]: Attempting to click 'Slide Deck' button in Studio panel...
+2026-03-30 03:15:18 [INFO] [Research_Workflow]: Clicked 'Slide Deck' button via text selector.
+2026-03-30 03:15:21 [INFO] [Research_Workflow]: Clicked 'Generate' confirmation for Slide Deck.
+2026-03-30 03:15:21 [INFO] [Research_Workflow]: Waiting for Slide Deck presentation to be generated (up to 5 minutes)...
+2026-03-30 03:15:36 [INFO] [Research_Workflow]: Slide Deck generation complete! Found 'View' element after ~15s.
+2026-03-30 03:15:41 [INFO] [Research_Workflow]: No loading indicator detected after ~300s. Assuming complete.
+2026-03-30 03:15:41 [INFO] [Research_Workflow]: Slide Deck generation wait finished.
+2026-03-30 03:15:46 [INFO] [Research_Workflow]: UI Action 'openclaw_upload_to_notebooklm' succeeded on attempt 1.
+2026-03-30 03:15:46 [INFO] [Research_Workflow]: Successfully ran NotebookLM upload: NotebookLM upload and Slide Deck presentation generation complete.
+2026-03-30 03:15:49 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:16:06 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:16:06 [INFO] [Research_Workflow]: Workflow completed successfully. All outputs in outputs/research_hydrogen_applications_in_refining_and_fertilizers_20260330_025809
+2026-03-30 03:26:20 [INFO] [Research_Workflow]: Initialized research run for 'Research hydrogen in refining and fertilizers'. Directory: outputs/research_hydrogen_in_refining_and_fertilizers_20260330_032620
+2026-03-30 03:26:20 [INFO] [Research_Workflow]: Initializing Research Crew execution.
+2026-03-30 03:26:23 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:27:00 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:27:03 [INFO] [Research_Workflow]: [OpenRouter] Querying ChatGPT (GPT-4o via OpenRouter)...
+2026-03-30 03:27:10 [INFO] [Research_Workflow]: [OpenRouter] Received 3890 chars from ChatGPT (GPT-4o via OpenRouter)
+2026-03-30 03:27:10 [INFO] [Research_Workflow]: OpenInterpreter delegating file write for chat. File: outputs/research_hydrogen_in_refining_and_fertilizers_20260330_032620/chat_raw.md
+2026-03-30 03:27:15 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:29:05 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:29:07 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:29:50 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:29:50 [INFO] [Research_Workflow]: Data Synthesizer reading raw files from outputs/research_hydrogen_in_refining_and_fertilizers_20260330_032620. Reason: Collecting source data for synthesis
+2026-03-30 03:29:52 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:30:37 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:30:37 [WARNING] [Research_Workflow]: Synthesizer agent did not save final_summary.md. Writing fallback from task output.
+2026-03-30 03:30:37 [INFO] [Research_Workflow]: Fallback summary written to outputs/research_hydrogen_in_refining_and_fertilizers_20260330_032620\final_summary.md
+2026-03-30 03:30:37 [WARNING] [opentelemetry.trace]: Overriding of current TracerProvider is not allowed
+2026-03-30 03:30:40 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:31:14 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:31:14 [INFO] [Research_Workflow]: UI Action 'openclaw_upload_to_notebooklm' - Attempt 1/3
+2026-03-30 03:31:14 [INFO] [Research_Workflow]: Converted 'outputs/research_hydrogen_in_refining_and_fertilizers_20260330_032620/final_summary.md' to text file 'C:\Users\Aditya\Downloads\gigacore\outputs\research_hydrogen_in_refining_and_fertilizers_20260330_032620\final_summary.txt' for NotebookLM upload.
+2026-03-30 03:31:18 [INFO] [Research_Workflow]: Waiting up to 60s for User to login or for Google Dashboard to open...
+2026-03-30 03:31:18 [INFO] [Research_Workflow]: Logged in! Found 'Create new' area.
+2026-03-30 03:31:18 [INFO] [Research_Workflow]: Notebook created. Handling source addition UI...
+2026-03-30 03:31:21 [INFO] [Research_Workflow]: Found 'Upload files' button in modal. Clicking to open file chooser...
+2026-03-30 03:31:21 [INFO] [Research_Workflow]: Uploaded file via file chooser: C:\Users\Aditya\Downloads\gigacore\outputs\research_hydrogen_in_refining_and_fertilizers_20260330_032620\final_summary.txt
+2026-03-30 03:31:21 [INFO] [Research_Workflow]: Waiting for NotebookLM to process uploaded file...
+2026-03-30 03:31:31 [INFO] [Research_Workflow]: Clicked 'Add' confirmation button.
+2026-03-30 03:31:37 [INFO] [Research_Workflow]: Attempting to click 'Slide Deck' button in Studio panel...
+2026-03-30 03:31:37 [INFO] [Research_Workflow]: Clicked 'Slide Deck' button via role selector.
+2026-03-30 03:31:40 [INFO] [Research_Workflow]: Clicked 'Generate' confirmation for Slide Deck.
+2026-03-30 03:31:40 [INFO] [Research_Workflow]: Waiting for Slide Deck presentation to be generated (up to 5 minutes)...
+2026-03-30 03:31:55 [INFO] [Research_Workflow]: Slide Deck generation complete! Found 'View' element after ~15s.
+2026-03-30 03:32:00 [INFO] [Research_Workflow]: No loading indicator detected after ~300s. Assuming complete.
+2026-03-30 03:32:00 [INFO] [Research_Workflow]: Slide Deck generation wait finished.
+2026-03-30 03:32:05 [INFO] [Research_Workflow]: UI Action 'openclaw_upload_to_notebooklm' succeeded on attempt 1.
+2026-03-30 03:32:05 [INFO] [Research_Workflow]: Successfully ran NotebookLM upload: NotebookLM upload and Slide Deck presentation generation complete.
+2026-03-30 03:32:08 [INFO] [LiteLLM]: 
+LiteLLM completion() model= qwen3:14b; provider = ollama
+2026-03-30 03:32:25 [INFO] [LiteLLM]: Wrapper: Completed Call, calling success_handler
+2026-03-30 03:32:25 [INFO] [Research_Workflow]: Workflow completed successfully. All outputs in outputs/research_hydrogen_in_refining_and_fertilizers_20260330_032620
